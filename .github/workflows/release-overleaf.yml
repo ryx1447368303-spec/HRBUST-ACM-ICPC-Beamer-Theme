@@ -23,6 +23,8 @@ jobs:
           texlive_version: '2026'
       - name: Check layout and fonts
         run: python3 .github/scripts/check_tex_logs.py template.log slide.log
+      - name: Test Overleaf packager
+        run: python3 -m unittest discover -s tests -v
       - name: Create release packages
         run: |
           python3 pack_overleaf.py
